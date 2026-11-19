@@ -58,6 +58,7 @@ Result directories:
 |---|---|---|
 | `res_main` | 900 (380 Mahanadi, 180 Kaveri, 340 US) | Tables 4-8, the factorial, cross-network |
 | `res_celerity` | 120 | Section 4.4 |
+| `res_celerity_pimf` | 120 | Section 4.4, celerity sweep on the full PIMF (`summarise_celerity_pimf.py`; c = 100 from `res_main`) |
 | `res_alpha` | 200 | Section 3.9 prose (alpha sweep) |
 | `res_invariance` | 20 | Section 3.3.4 (`wcol` arm vs the unscaled base; summarised by `check_invariance.py`) |
 | `res_ladder_short`, `res_ladder_long` | 0 (empty) | the ladder sensitivity quoted here earlier (-0.12%, +1.39%) cannot be reproduced from these directories; the paper only says the ladder is fixed, not tuned |

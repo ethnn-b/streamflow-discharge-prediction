@@ -70,6 +70,7 @@ python rerun_expts/drive_ablation.py mahanadi kaveri us --protocol transductive 
 # Wave-celerity sweep (Section 4.4) and blend sweep (Section 3.9)
 python rerun_expts/drive_ablation.py mahanadi --protocol transductive --arms R,AR --celerities 25,50,75,150,200,350 --gaps 7,100 --out res_celerity
 python rerun_expts/drive_ablation.py mahanadi --protocol transductive --arms AR,ARLanc --alphas 0,0.25,0.5,0.75,1 --out res_alpha
+python rerun_expts/drive_ablation.py mahanadi --protocol transductive --arms ARLanc --celerities 25,50,75,150,200,350 --out res_celerity_pimf   # PIMF itself
 # Column-weighting invariance (Section 3.3.4)
 python rerun_expts/drive_ablation.py mahanadi --protocol transductive --arms wcol --out res_invariance
 python rerun_expts/check_invariance.py
