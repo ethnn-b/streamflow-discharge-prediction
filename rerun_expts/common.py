@@ -14,9 +14,14 @@ NETS = {
                  'mahanadi_data/mahanadi_connectivity_matrix.csv', '1980-01-01', '1990-12-31'),
     'kaveri': ('kaveri_data/cauv_discharge.csv',
                'kaveri_data/lat_long_cauv.csv', None, '1980-01-01', '1990-12-31'),
-    'us': ('us_data/us_top10_discharge_data_demo.csv',
-           'us_data/us_top10_station_coordinates.csv',
-           'us_data/us_top10_connectivity_matrix.csv', '2013-01-01', '2024-12-31'),
+    # The US network is the set of upstream-downstream pairs in the 47-gauge USGS archive
+    # (us_data/US_Data) that the USGS NLDI confirms on the NHDPlus flow network and that
+    # have complete 2013-2024 records. It replaced us_top10_* (R2 review): those pairs
+    # were sibling tributaries, not flow paths, and the ten gauges were the original
+    # submission's best-performing stations.
+    'us': ('us_data/us_nhd_discharge_data.csv',
+           'us_data/us_nhd_station_coordinates.csv',
+           'us_data/us_nhd_connectivity_matrix.csv', '2013-01-01', '2024-12-31'),
 }
 
 TEMPORAL_PREFIXES = ('day_of_year_', 'month_', 'week_of_year_')

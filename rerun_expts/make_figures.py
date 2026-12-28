@@ -61,6 +61,13 @@ for gap in GAPS:
           f'({100 * cut.sum().sum() / df[stations].notna().sum().sum():.2f}%)')
     data_list.append((gap, gapped, imp))
 
+if a.net == 'us':
+    # USGS records are ft3/s and the plot axes say m3/s; scaling changes no NSE in the panels
+    CFS = 0.028316846592
+    df = df.copy(); df[stations] *= CFS
+    data_list = [(g, gp.assign(**{s: gp[s] * CFS for s in stations}), im.assign(**{s: im[s] * CFS for s in stations}))
+                 for g, gp, im in data_list]
+
 for st in a.stations.split(','):
     if st not in stations:
         print(f'  skipping {st}: not in the {a.net} network'); continue

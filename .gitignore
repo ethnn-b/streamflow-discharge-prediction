@@ -13,6 +13,9 @@ us_data/*
 !us_data/us_top10_connectivity_matrix.csv
 !us_data/us23_discharge_2013_2024.csv
 !us_data/us23_station_coordinates.csv
+!us_data/us_nhd_discharge_data.csv
+!us_data/us_nhd_station_coordinates.csv
+!us_data/us_nhd_connectivity_matrix.csv
 media/*
 *.pdf
 

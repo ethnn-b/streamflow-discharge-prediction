@@ -18,7 +18,8 @@ drift away from the paper.
 
 Chosen because it is the only arm significant on both networks where R is defined
 (mahanadi -3.50%, p=0.0026; US -2.85%, p=0.0181) and negative at all four gap lengths
-on both. Off the connectivity graph it reduces to `{A, N}` automatically -- R does not
+on both. (The US figure here is from the superseded `us_top10` network, whose pairs were
+not real flow paths; see below. The method was not re-selected after the US rerun.) Off the connectivity graph it reduces to `{A, N}` automatically -- R does not
 exist and the blend collapses to inverse distance -- which is what runs on the Kaveri,
 so `ALanc` is not a rival arm but the same method on a network with no river map.
 
@@ -57,6 +58,7 @@ Result directories:
 | dir | cells | used by |
 |---|---|---|
 | `res_main` | 900 (380 Mahanadi, 180 Kaveri, 340 US) | Tables 4-8, the factorial, cross-network |
+| `res_main_us_top10_superseded` | 340 | the former US network (`us_top10_*`), kept for the record; its three pairs were sibling tributaries, not flow paths |
 | `res_celerity` | 120 | Section 4.4 |
 | `res_celerity_pimf` | 120 | Section 4.4, celerity sweep on the full PIMF (`summarise_celerity_pimf.py`; c = 100 from `res_main`) |
 | `res_alpha` | 200 | Section 3.9 prose (alpha sweep) |
@@ -94,7 +96,7 @@ blend is all zeros. Neither feature under test can reach such a gauge.
 The rule drops ten of the 22 archive gauges: six absent from the connectivity map
 (`boudh, kantamal, kesinga, padampur, salebhata, tikarapara`), two with an all-zero row
 and column in `C` (`kurubhata, sundergarh`), and two with no observation in
-1980-1990 (`kelo, paramanpur`). The US keeps 6 of 10 and the Kaveri, which has no
+1980-1990 (`kelo, paramanpur`). The US network (rebuilt 2026-12-27, R2 review) is 11 gauges, all in the graph, and the Kaveri, which has no
 matrix, all 12. Dropped gauges are neither scored nor predictors, so there is no
 secondary all-gauge scope. The rule was written down after it was known that
 tikarapara dominates the pooled error, so it is not pre-registered and must not be
@@ -136,3 +138,14 @@ is fixed a priori at 100 km/day and swept only as sensitivity (Section 4.4).
 
     python rerun_expts/drive_ablation.py mahanadi --protocol transductive --arms ARLanc,vanilla,linear,histmean,knn,kalman,kalmanfour --out res_series --series
     python rerun_expts/drive_ablation.py mahanadi --protocol transductive --arms ARLanc,vanilla,linear,knn --out res_missing --pct 20   # and 5
+
+## US network (rebuilt for the R2 review)
+
+`us_data/us_nhd_*` replaced `us_data/us_top10_*`. The old ten gauges were the original
+submission's best-performing stations, and its three "pairs" were sibling tributaries
+(NLDI finds none of the contributors upstream of its receiver). The new network is every
+upstream-downstream pair among the 47 gauges in `us_data/US_Data` that USGS NLDI
+navigation (`navigation/DM/nwissite`) confirms on NHDPlus and whose gauges both have
+complete 2013-2024 records: 11 gauges, 5 receivers, 8 links, all 8-31 km apart (every lag
+0 d at c = 100). Excluded only for missing records: 01074500, 01174000, 01174900.
+`make_us_map.py` draws Supplementary Figure S.F.2 from the same NLDI service.
